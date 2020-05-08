@@ -14,7 +14,8 @@ use Drupal\Core\Language\LanguageInterface;
  * @CommerceCheckoutPane(
  *   id = "commerce_inpost_checkout_pane",
  *   label = @Translation("InPost"),
- *   default_step = "_disabled",
+ *   default_step = "order_information",
+ *   wrapper_element = "fieldset",
  * )
  */
 class InPostPane extends CheckoutPaneBase {
@@ -44,6 +45,8 @@ class InPostPane extends CheckoutPaneBase {
         '#default_value' => $inpost_point['address_line2'] ?? '',
       ]
     ];
+
+    $pane_form['#attached']['library'][] = 'commerce_inpost/commerce_inpost.geowidget';
 
     return $pane_form;
   }
