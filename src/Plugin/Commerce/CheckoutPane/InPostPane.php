@@ -1,6 +1,6 @@
 <?php
 
-namespace Drupal\d_commerce_inpost\Plugin\Commerce\CheckoutPane;
+namespace Drupal\commerce_inpost\Plugin\Commerce\CheckoutPane;
 
 use Drupal\address\AddressInterface;
 use Drupal\commerce_checkout\Plugin\Commerce\CheckoutPane\CheckoutPaneBase;
@@ -12,7 +12,7 @@ use Drupal\Core\Language\LanguageInterface;
  * Add InPost Pane.
  *
  * @CommerceCheckoutPane(
- *   id = "d_commerce_inpost_checkout_pane",
+ *   id = "commerce_inpost_checkout_pane",
  *   label = @Translation("InPost"),
  *   default_step = "_disabled",
  * )
@@ -25,23 +25,23 @@ class InPostPane extends CheckoutPaneBase {
    * @inheritDoc
    */
   public function buildPaneForm(array $pane_form, FormStateInterface $form_state, array &$complete_form) {
-    $inpost_point = $this->order->getData('inpost_point');
-    $pane_form['d-commerce-inpost-wrapper'] = [
+    $inpost_point = $this->order->getData('inpost_point', []);
+    $pane_form['commerce-inpost-wrapper'] = [
       '#type' => 'container',
-      'd_commerce_inpost_point_name' => [
+      'commerce_inpost_point_name' => [
         '#type' => 'hidden',
-        '#attributes' => ['id' => 'd-commerce-inpost-point-name'],
-        '#default_value' => $inpost_point ? $inpost_point['name'] : '',
+        '#attributes' => ['id' => 'commerce-inpost-point-name'],
+        '#default_value' => $inpost_point['name'] ?? '',
       ],
-      'd_commerce_inpost_point_address_line1' => [
+      'commerce_inpost_point_address_line1' => [
         '#type' => 'hidden',
-        '#attributes' => ['id' => 'd-commerce-inpost-point-address-line1'],
-        '#default_value' => $inpost_point ? $inpost_point['address_line1'] : '',
+        '#attributes' => ['id' => 'commerce-inpost-point-address-line1'],
+        '#default_value' => $inpost_point['address_line1'] ?? '',
       ],
-      'd_commerce_inpost_point_address_line2' => [
+      'commerce_inpost_point_address_line2' => [
         '#type' => 'hidden',
-        '#attributes' => ['id' => 'd-commerce-inpost-point-address-line2'],
-        '#default_value' => $inpost_point ? $inpost_point['address_line2'] : '',
+        '#attributes' => ['id' => 'commerce-inpost-point-address-line2'],
+        '#default_value' => $inpost_point['address_line2'] ?? '',
       ]
     ];
 
@@ -58,13 +58,13 @@ class InPostPane extends CheckoutPaneBase {
     $inpost_point = $form_state->getValue($pane_form['#parents']);
     if(isset($values['shipping_information']['shipments'][0]['shipping_method'][0])) {
       $shipment_method = $values['shipping_information']['shipments'][0]['shipping_method'][0];
-      if (isset($inpost_point['d-commerce-inpost-wrapper']['d_commerce_inpost_point_name'])
+      if (isset($inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_name'])
         && strpos($shipment_method, '--in_post') !== FALSE) {
         $this->setShippingProfile($inpost_point);
         $this->order->setData('inpost_point', [
-          'name' => $inpost_point['d-commerce-inpost-wrapper']['d_commerce_inpost_point_name'],
-          'address_line1' => $inpost_point['d-commerce-inpost-wrapper']['d_commerce_inpost_point_address_line1'],
-          'address_line2' => $inpost_point['d-commerce-inpost-wrapper']['d_commerce_inpost_point_address_line2'],
+          'name' => $inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_name'],
+          'address_line1' => $inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_address_line1'],
+          'address_line2' => $inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_address_line2'],
         ]);
       }
       parent::submitPaneForm($pane_form, $form_state, $complete_form);
@@ -117,18 +117,18 @@ class InPostPane extends CheckoutPaneBase {
     return [
       'country_code' => $address->getCountryCode(),
       'langcode' => $language->getId(),
-      'given_name' => t('Paczkomat InPost'),
-      'family_name' =>$inpost_point['d-commerce-inpost-wrapper']['d_commerce_inpost_point_name'],
+      'given_name' => t('InPost parcel lockers'),
+      'family_name' =>$inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_name'],
       'organization' => '',
-      'address_line1' => $inpost_point['d-commerce-inpost-wrapper']['d_commerce_inpost_point_address_line1'],
+      'address_line1' => $inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_address_line1'],
       'address_line2' => '',
-      'postal_code' => strlen($inpost_point['d-commerce-inpost-wrapper']['d_commerce_inpost_point_address_line2']) > 8 ?
-        substr($inpost_point['d-commerce-inpost-wrapper']['d_commerce_inpost_point_address_line2'], 0, 6) :
+      'postal_code' => strlen($inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_address_line2']) > 8 ?
+        substr($inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_address_line2'], 0, 6) :
         '',
-      'locality' => strlen($inpost_point['d-commerce-inpost-wrapper']['d_commerce_inpost_point_address_line2']) > 8 ?
-        substr($inpost_point['d-commerce-inpost-wrapper']['d_commerce_inpost_point_address_line2'], 7) :
+      'locality' => strlen($inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_address_line2']) > 8 ?
+        substr($inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_address_line2'], 7) :
         '',
-      'additional_name' => $inpost_point['d-commerce-inpost-wrapper']['d_commerce_inpost_point_name'],
+      'additional_name' => $inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_name'],
       'sorting_code' => NULL,
       'dependent_locality' => NULL,
       'administrative_area' => NULL,

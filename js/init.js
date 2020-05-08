@@ -3,7 +3,7 @@
  */
 
 (function (Drupal, $) {
-  Drupal.behaviors.d_commerce_inpost = {
+  Drupal.behaviors.commerce_inpost = {
     attach: function (context, settings) {
 
       var editForm = $('[id^=edit-shipping-information-shipping-profile-address-wrapperr]', context);
@@ -33,7 +33,7 @@
        * @param point
        */
       function setShippingProfile(point) {
-        $('#edit-shipping-information-shipping-profile-address-0-address-given-name').val(Drupal.t('Paczkomat InPost'));
+        $('#edit-shipping-information-shipping-profile-address-0-address-given-name').val(Drupal.t('InPost parcel lockers'));
         $('#edit-shipping-information-shipping-profile-address-0-address-family-name').val(point.name);
         $('#edit-shipping-information-shipping-profile-address-0-address-address-line1').val(point.address.line1);
         $('#edit-shipping-information-shipping-profile-address-0-address-postal-code').val(point.address_details.post_code);
@@ -45,7 +45,7 @@
        * @param point
        */
       function setAddress(point) {
-        $('span.given-name').text(Drupal.t('Paczkomat InPost'));
+        $('span.given-name').text(Drupal.t('InPost parcel lockers'));
         $('span.family-name').text(point.name);
         $('span.address-line1').text(point.address.line1);
         $('span.postal-code').text(point.address_details.post_code);
@@ -59,9 +59,9 @@
         init();
         easyPack.modalMap(function (point, modal) {
           modal.closeModal();
-          $('#d-commerce-inpost-point-name').val(point.name);
-          $('#d-commerce-inpost-point-address-line1').val(point.address.line1);
-          $('#d-commerce-inpost-point-address-line2').val(point.address.line2);
+          $('#commerce-inpost-point-name').val(point.name);
+          $('#commerce-inpost-point-address-line1').val(point.address.line1);
+          $('#commerce-inpost-point-address-line2').val(point.address.line2);
           if(!$.isEmptyObject(editForm)) {
             setShippingProfile(point);
           }
@@ -73,7 +73,7 @@
       }
 
       // Open modal when shipping InPost selected as default
-      $("input[id*='-in-post']:checked", context).once('d_commerce_inpost').each(function () {
+      $("input[id*='-in-post']:checked", context).once('commerce_inpost').each(function () {
         openModal();
       });
 

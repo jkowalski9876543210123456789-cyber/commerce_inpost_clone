@@ -1,6 +1,6 @@
 <?php
 
-namespace Drupal\d_commerce_inpost\Plugin\Commerce\ShippingMethod;
+namespace Drupal\commerce_inpost\Plugin\Commerce\ShippingMethod;
 
 use Drupal\commerce_price\Price;
 use Drupal\commerce_shipping\Entity\ShipmentInterface;
@@ -15,7 +15,7 @@ use Drupal\state_machine\WorkflowManagerInterface;
  * Provides the InPost shipping method.
  *
  * @CommerceShippingMethod(
- *   id = "d_commerce_inpost_shipping",
+ *   id = "commerce_inpost_shipping",
  *   label = @Translation("InPost Shipping"),
  * )
  */
