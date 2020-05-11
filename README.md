@@ -10,13 +10,13 @@ CONTENTS OF THIS FILE
 INTRODUCTION
 ------------
 
-This module allows to use InPost parcel lockers shippment (see more: https://inpost.pl/)
+This module allows to use of InPost parcel lockers shipment (see more: https://inpost.pl/)
 
 REQUIREMENTS
 ------------
 
 This module adds InPost shipping provider to Drupal commerce,
-so it requires commerce and commerc_shipping modules.
+so it requires commerce and commerce_shipping modules.
 You need to download/install them first in order to use this module.
 
 INSTALLATION
@@ -34,8 +34,8 @@ which use the InPost Shipping plugin.
 
 Go to admin/commerce/config/checkout-flows and edit your checkout flow, ex:
 /admin/commerce/config/checkout-flows/manage/shipping
-By default InPost is placed under the "Order information", you can
-customize it by drag&drop to the preffered section.
+By default InPost is placed under the "Order Information", you can
+customize it by drag&drop to the preferred section.
 
 MAINTAINERS:
 ----------------------
