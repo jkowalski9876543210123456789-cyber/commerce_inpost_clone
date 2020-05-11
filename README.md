@@ -5,7 +5,6 @@ CONTENTS OF THIS FILE
  * Requirements
  * Installation
  * Configuration
- * Custom styles
  * Maintainers
 
 INTRODUCTION
@@ -43,3 +42,4 @@ MAINTAINERS:
 Maintainers:
 Tomasz Makiel https://www.drupal.org/u/tmakiel
 Mariusz Andrzejewski https://drupal.org/u/sayco
+Piotr Kamieniecki https://www.drupal.org/u/piotrkamieniecki
