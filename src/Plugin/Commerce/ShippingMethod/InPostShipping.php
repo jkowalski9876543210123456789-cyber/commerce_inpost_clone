@@ -46,11 +46,11 @@ class InPostShipping extends ShippingMethodBase {
    */
   public function defaultConfiguration() {
     return [
-        'rate_label' => '',
-        'rate_description' => '',
-        'rate_amount' => NULL,
-        'services' => ['default'],
-      ] + parent::defaultConfiguration();
+      'rate_label' => '',
+      'rate_description' => '',
+      'rate_amount' => NULL,
+      'services' => ['default'],
+    ] + parent::defaultConfiguration();
   }
 
   /**
@@ -116,4 +116,5 @@ class InPostShipping extends ShippingMethodBase {
 
     return $rates;
   }
+
 }
