@@ -33,11 +33,10 @@
        * @param point
        */
       function setShippingProfile(point) {
-        $('#edit-shipping-information-shipping-profile-address-0-address-given-name').val(Drupal.t('InPost parcel lockers'));
-        $('#edit-shipping-information-shipping-profile-address-0-address-family-name').val(point.name);
-        $('#edit-shipping-information-shipping-profile-address-0-address-address-line1').val(point.address.line1);
-        $('#edit-shipping-information-shipping-profile-address-0-address-postal-code').val(point.address_details.post_code);
-        $('#edit-shipping-information-shipping-profile-address-0-address-locality').val(point.address_details.city);
+        $("input[id*='edit-shipping-information-shipping-profile-address-0-address-address-line1']").val(point.address.line1);
+        $("input[id*='edit-shipping-information-shipping-profile-address-0-address-address-line2']").val(Drupal.t('InPost parcel lockers') + ' ' + point.name);
+        $("input[id*='edit-shipping-information-shipping-profile-address-0-address-postal-code']").val(point.address_details.post_code);
+        $("input[id*='edit-shipping-information-shipping-profile-address-0-address-locality']").val(point.address_details.city);
       }
 
       /**
@@ -45,9 +44,7 @@
        * @param point
        */
       function setAddress(point) {
-        $('span.given-name').text(Drupal.t('InPost parcel lockers'));
-        $('span.family-name').text(point.name);
-        $('span.address-line1').text(point.address.line1);
+        $('span.address-line1').text(point.address.line1 + ' ' + Drupal.t('InPost parcel lockers') + ' ' + point.name);
         $('span.postal-code').text(point.address_details.post_code);
         $('span.locality').text(point.address_details.city);
       }

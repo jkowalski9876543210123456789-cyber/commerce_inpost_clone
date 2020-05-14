@@ -45,8 +45,8 @@ class InPostPane extends CheckoutPaneBase {
         '#default_value' => $inpost_point['address_line2'] ?? '',
       ],
     ];
-
     $pane_form['#attached']['library'][] = 'commerce_inpost/commerce_inpost.geowidget';
+    $pane_form['#title'] = '';
 
     return $pane_form;
   }
@@ -123,11 +123,11 @@ class InPostPane extends CheckoutPaneBase {
     return [
       'country_code' => $address->getCountryCode(),
       'langcode' => $language->getId(),
-      'given_name' => t('InPost parcel lockers'),
-      'family_name' => $inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_name'],
+      'given_name' => $address->getGivenName(),
+      'family_name' => $address->getFamilyName(),
       'organization' => '',
       'address_line1' => $inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_address_line1'],
-      'address_line2' => '',
+      'address_line2' => t('InPost parcel lockers') . ' ' . $inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_name'],
       'postal_code' => strlen($postal) > 8 ? substr($postal, 0, 6) : '',
       'locality' => strlen($postal) > 8 ? substr($postal, 7) : '',
       'additional_name' => $inpost_point['commerce-inpost-wrapper']['commerce_inpost_point_name'],
