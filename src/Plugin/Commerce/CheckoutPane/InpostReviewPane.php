@@ -19,6 +19,9 @@ use Drupal\Core\Form\FormStateInterface;
  */
 class InpostReviewPane extends CheckoutPaneBase {
 
+  /**
+   * {@inheritdoc}
+   */
   public function buildPaneForm(array $pane_form, FormStateInterface $form_state, array &$complete_form) {
     $data = $this->order->getData('inpost_point');
     if (!empty($data)) {

@@ -12,7 +12,6 @@ use Drupal\Core\Entity\EntityFieldManager;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\linkit\ProfileInterface;
 use Drupal\profile\Entity\Profile;
 use Drupal\Core\Language\LanguageInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -129,7 +128,7 @@ class InPostPane extends CheckoutPaneBase {
 
         $customer = $this->order->getCustomer();
         if (!empty($customer) && $customer->hasField($numberField)) {
-          $customer->get($numberField)->value;
+          $phoneNumber = $customer->get($numberField)->value;
         }
       }
       if ($this->configuration['entity_type'] == 'profile') {
@@ -150,7 +149,7 @@ class InPostPane extends CheckoutPaneBase {
       $pane_form['#attached']['library'][] = 'commerce_inpost/commerce_inpost.geowidget';
       $pane_form['#title'] = '';
 
-      $this->alterForm($complete_form, $conditions);
+      $this->alterForm($complete_form);
     }
 
     return $pane_form;
@@ -343,6 +342,48 @@ class InPostPane extends CheckoutPaneBase {
   }
 
   /**
+   * Ajax callback for displaying modal with point selection.
+   *
+   * @param array $form
+   *   Current form.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   FormState.
+   *
+   * @return \Drupal\Core\Ajax\AjaxResponse
+   *   Returns ajax response with invoke command.
+   */
+  public function selectPickupPoint(array &$form, FormStateInterface $form_state): AjaxResponse {
+    $response = new AjaxResponse();
+    $ids = $this->getInpostIds();
+    $triggeringElement = $form_state->getTriggeringElement();
+    if (in_array($triggeringElement['#value'], $ids) || $triggeringElement['#type'] == 'button') {
+      $response->addCommand(new InvokeCommand('body', 'modal', []));
+    }
+
+    return $response;
+  }
+
+  /**
+   * Alters shipping method form to add ajax callback on method selection.
+   *
+   * @param array $form
+   *   Form to alter.
+   */
+  public function alterForm(array &$form) {
+    $shipments = $form['shipping_information']['shipments'];
+    unset($shipments['#type']);
+    foreach ($shipments as $key => $shipment) {
+      $form['shipping_information']['shipments'][$key]['shipping_method']['widget'][0]['#ajax'] = [
+        'callback' => [
+          $this,
+          'selectPickupPoint',
+        ],
+        'event' => 'change',
+      ];
+    }
+  }
+
+  /**
    * Returns array of user and profiles fields.
    *
    * @return array
@@ -411,48 +452,6 @@ class InPostPane extends CheckoutPaneBase {
     }
 
     return $conditions;
-  }
-
-  /**
-   * Ajax callback for displaying modal with point selection.
-   *
-   * @param array $form
-   *   Current form.
-   * @param \Drupal\Core\Form\FormStateInterface $form_state
-   *   FormState.
-   *
-   * @return \Drupal\Core\Ajax\AjaxResponse
-   *   Returns ajax response with invoke command.
-   */
-  public function selectPickupPoint(array &$form, FormStateInterface $form_state): AjaxResponse {
-    $response = new AjaxResponse();
-    $ids = $this->getInpostIds();
-    $triggeringElement = $form_state->getTriggeringElement();
-    if (in_array($triggeringElement['#value'], $ids) || $triggeringElement['#type'] == 'button') {
-      $response->addCommand(new InvokeCommand('body', 'modal', []));
-    }
-
-    return $response;
-  }
-
-  /**
-   * Alters shipping method form to add ajax callback on method selection.
-   *
-   * @param array $form
-   *   Form to alter.
-   */
-  public function alterForm(array &$form) {
-    $shipments = $form['shipping_information']['shipments'];
-    unset($shipments['#type']);
-    foreach ($shipments as $key => $shipment) {
-      $form['shipping_information']['shipments'][$key]['shipping_method']['widget'][0]['#ajax'] = [
-        'callback' => [
-          $this,
-          'selectPickupPoint',
-        ],
-        'event' => 'change',
-      ];
-    }
   }
 
   /**

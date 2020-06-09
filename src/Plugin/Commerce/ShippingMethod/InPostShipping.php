@@ -117,5 +117,4 @@ class InPostShipping extends ShippingMethodBase {
     return $rates;
   }
 
-
 }
