@@ -1,0 +1,11 @@
+<?php
+
+/**
+ * Implements hook_install().
+ */
+function commerce_inpost_install() {
+
+  /** Hacky way to ensure that our module overwrites templates from commerce_order */
+  module_set_weight('commerce_inpost', 42);
+  module_set_weight('commerce_order', 41);
+}
