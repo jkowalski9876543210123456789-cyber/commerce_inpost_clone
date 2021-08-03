@@ -291,7 +291,7 @@ class InPostPane extends CheckoutPaneBase {
     if (isset($shipments[0])) {
       $address = $shipments[0]->getShippingProfile()
         ->get('address')
-        ->first();;
+        ->first();
       $profile = Profile::create([
         'type' => 'customer',
         'uid' => $this->order->getCustomerId(),
