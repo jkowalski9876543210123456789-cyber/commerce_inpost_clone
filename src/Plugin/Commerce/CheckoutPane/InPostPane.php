@@ -142,7 +142,6 @@ class InPostPane extends CheckoutPaneBase {
         '#type' => 'textfield',
         '#title' => t('Delivery phone number'),
         '#length' => 10,
-        '#required' => TRUE,
         '#default_value' => $phoneNumber,
       ];
 
@@ -239,7 +238,7 @@ class InPostPane extends CheckoutPaneBase {
 
           unset($wrapperValues['commerce_inpost_change']);
           if (empty($wrapperValues['phone_number'])) {
-            $form_state->setErrorByName('phone_number', $this->t('Please select a pickup point'));
+            $form_state->setErrorByName('phone_number', $this->t('Please provide a valid phone number'));
           }
           unset($wrapperValues['phone_number']);
           foreach ($wrapperValues as $key => $value) {
