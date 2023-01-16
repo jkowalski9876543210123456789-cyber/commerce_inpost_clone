@@ -1,45 +1,51 @@
-CONTENTS OF THIS FILE
----------------------
+# InPost
 
- * Introduction
- * Requirements
- * Installation
- * Configuration
- * Maintainers
+This module allows to use of InPost parcel lockers shipment (see more: `https://inpost.pl/`)
 
-INTRODUCTION
-------------
+For a full description of the module, visit the
+[project page](https://www.drupal.org/project/commerce_inpost).
 
-This module allows to use of InPost parcel lockers shipment (see more: https://inpost.pl/)
+Submit bug reports and feature suggestions, or track changes in the
+[issue queue](https://www.drupal.org/project/issues/commerce_inpost).
 
-REQUIREMENTS
-------------
+
+## Table of contents
+
+- Requirements
+- Installation
+- Configuration
+- Maintainers
+
+
+## Requirements
 
 This module adds InPost shipping provider to Drupal commerce,
 so it requires commerce and commerce_shipping modules.
 You need to download/install them first in order to use this module.
 
-INSTALLATION
-------------
+
+## Installation
 
 Install normally as other modules are installed. For Support:
 https://www.drupal.org/docs/8/extending-drupal/installing-contributed-modules
 
-CONFIGURATION
-----------------------
-You need to configure commerce_shipping module first.
 
-Go to admin/commerce/shipping-methods and create a shipping method
-which use the InPost Shipping plugin.
+## Configuration
 
-Go to admin/commerce/config/checkout-flows and edit your checkout flow, ex:
-/admin/commerce/config/checkout-flows/manage/shipping
-By default InPost is placed under the "Order Information", you can
-customize it by drag&drop to the preferred section.
+1. You need to configure commerce_shipping module first.
 
-MAINTAINERS:
-----------------------
-Maintainers:
-Tomasz Makiel https://www.drupal.org/u/tmakiel
-Mariusz Andrzejewski https://drupal.org/u/sayco
-Piotr Kamieniecki https://www.drupal.org/u/piotrkamieniecki
+2. Go to `admin/commerce/shipping-methods` and create a shipping method
+   which use the InPost Shipping plugin.
+
+3. Go to `admin/commerce/config/checkout-flows` and edit your checkout flow, ex:
+   `/admin/commerce/config/checkout-flows/manage/shipping`
+   By default InPost is placed under the "Order Information", you can
+   customize it by drag&drop to the preferred section.
+
+
+## Maintainers
+
+- Grzegorz Pietrzak - [gpietrzak](https://www.drupal.org/u/gpietrzak)
+- tmakiel - [tmakiel](https://www.drupal.org/u/tmakiel)
+- Piotr Kamieniecki - [piotr.kamieniecki](https://www.drupal.org/u/piotrkamieniecki)
+- Mariusz Andrzejewski - [sayco](https://www.drupal.org/u/sayco)
