@@ -1,4 +1,4 @@
-name: 'InPost'
+name: 'Commerce InPost'
 type: module
 description: 'Provides InPost shipping provider for Drupal Commerce.'
 package: Commerce (contrib)

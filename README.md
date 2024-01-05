@@ -1,4 +1,4 @@
-# InPost
+# Commerce InPost
 
 This module allows to use of InPost parcel lockers shipment (see more: `https://inpost.pl/`)
 
