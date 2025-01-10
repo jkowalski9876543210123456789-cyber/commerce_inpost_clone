@@ -93,6 +93,13 @@ class InPostPane extends CheckoutPaneBase {
           '#attributes' => [
             'id' => 'commerce-inpost-point-information',
           ],
+          'commerce_inpost_point_name' => [
+            '#type' => 'markup',
+            '#markup' => '<div class="pickup-point-information">' . $inpost_point['name'] . '<br/>'
+              . $inpost_point['address_line1'] . '<br/>'
+              . $inpost_point['address_line2'] . '</div>',
+            '#access' => !empty($inpost_point),
+          ],
         ],
         'commerce_inpost_change' => [
           '#type' => 'button',
@@ -132,11 +139,14 @@ class InPostPane extends CheckoutPaneBase {
         }
       }
       if ($this->configuration['entity_type'] == 'profile') {
-        $profile = $shippingProfile = $this->getShippingProfile();
+        $profile = $this->getShippingProfile();
         if (!empty($profile) && $profile->hasField($numberField)) {
           $phoneNumber = $profile->get($numberField)->value;
         }
+      }
 
+      if (!empty($inpost_point['phone_number'])) {
+        $phoneNumber = $inpost_point['phone_number'];
       }
       $pane_form['commerce_inpost_wrapper']['phone_number'] = [
         '#type' => 'textfield',
@@ -465,6 +475,9 @@ class InPostPane extends CheckoutPaneBase {
    */
   protected function getShippingProfile() {
     $shipping_profile = NULL;
+    if (!$this->order->hasField('shipments')) {
+      return $shipping_profile;
+    }
     /** @var \Drupal\commerce_shipping\Entity\ShipmentInterface $shipment */
     foreach ($this->order->get('shipments')
                ->referencedEntities() as $shipment) {

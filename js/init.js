@@ -11,7 +11,7 @@
        * Initialize InPost geowidget.
        */
       function init() {
-        if ($.type(window.easyPack) !== 'undefined') {
+        if (typeof window.easyPack !== 'undefined') {
           easyPack.init({
             defaultLocale: 'pl',
             mapType: 'osm',
@@ -43,7 +43,6 @@
 
         }, {width: 700, height: 600});
       };
-
     }
   };
 
